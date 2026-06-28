@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>توازن | التغذية العلاجية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  /* ── TOKEN SYSTEM ── */
+  :root {
+    --green-deep:   #2D6A4F;
+    --green-mid:    #52B788;
+    --green-light:  #B7E4C7;
+    --green-wash:   #F0FAF4;
+    --sky:          #5B9BD5;
+    --sky-light:    #EBF4FF;
+    --cream:        #FAF7F2;
+    --warm-white:   #FFFEF9;
+    --text-dark:    #1A2E23;
+    --text-mid:     #3D5A47;
+    --text-soft:    #7A9485;
+    --divider:      #DFF0E6;
+    --gold:         #C9A84C;
+    --radius-sm:    8px;
+    --radius-md:    16px;
+    --radius-lg:    28px;
+    --radius-xl:    48px;
+    --shadow-card:  0 2px 24px rgba(45,106,79,0.08);
+    --shadow-hover: 0 8px 40px rgba(45,106,79,0.16);
+    --font:         'Cairo', sans-serif;
+    --transition:   0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--warm-white);
+    color: var(--text-dark);
+    direction: rtl;
+    text-align: right;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAVIGATION ── */
+  nav {
+    position: fixed;
+    top: 0; right: 0; left: 0;
+    z-index: 100;
+    background: rgba(255,254,249,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--divider);
+    padding: 0 5vw;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: box-shadow var(--transition);
+  }
+  nav.scrolled { box-shadow: 0 4px 24px rgba(45,106,79,0.1); }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo-mark {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+  .nav-logo-text {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--green-deep);
+    letter-spacing: -0.3px;
+  }
+  .nav-logo-text span {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: var(--text-soft);
+    letter-spacing: 0.5px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-mid);
+    text-decoration: none;
+    transition: color var(--transition);
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    right: 0;
+    width: 0;
+    height: 2px;
+    background: var(--green-mid);
+    border-radius: 2px;
+    transition: width var(--transition);
+  }
+  .nav-links a:hover { color: var(--green-deep); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--green-deep) !important;
+    color: white !important;
+    padding: 9px 22px !important;
+    border-radius: var(--radius-xl) !important;
+    font-weight: 700 !important;
+    transition: background var(--transition), transform var(--transition) !important;
+  }
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover {
+    background: var(--green-mid) !important;
+    transform: translateY(-1px);
+  }
+
+  .mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+  }
+  .mobile-menu-btn span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--green-deep);
+    border-radius: 2px;
+    transition: var(--transition);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    padding: 100px 5vw 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 40%, rgba(82,183,136,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 70%, rgba(91,155,213,0.08) 0%, transparent 70%),
+      var(--cream);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: -80px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(82,183,136,0.06);
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; z-index: 1; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--green-wash);
+    border: 1px solid var(--green-light);
+    color: var(--green-deep);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: var(--radius-xl);
+    margin-bottom: 24px;
+    letter-spacing: 0.3px;
+  }
+  .hero-badge .dot {
+    width: 7px; height: 7px;
+    background: var(--green-mid);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+    font-weight: 900;
+    line-height: 1.25;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--green-deep);
+    position: relative;
+  }
+  .hero h1 em::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    right: 0;
+    left: 0;
+    height: 6px;
+    background: rgba(82,183,136,0.25);
+    border-radius: 3px;
+    z-index: -1;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-mid);
+    margin-bottom: 36px;
+    max-width: 480px;
+    line-height: 1.8;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--green-deep);
+    color: white;
+    font-family: var(--font);
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 14px 28px;
+    border-radius: var(--radius-xl);
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    box-shadow: 0 4px 20px rgba(45,106,79,0.25);
+  }
+  .btn-primary:hover {
+    background: var(--green-mid);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(45,106,79,0.3);
+  }
+  .btn-primary svg { flex-shrink: 0; }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--text-mid);
+    font-family: var(--font);
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 13px 20px;
+    border-radius: var(--radius-xl);
+    text-decoration: none;
+    border: 1.5px solid var(--divider);
+    cursor: pointer;
+    transition: border-color var(--transition), color var(--transition);
+  }
+  .btn-ghost:hover {
+    border-color: var(--green-mid);
+    color: var(--green-deep);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--divider);
+  }
+  .stat-item {}
+  .stat-value {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--green-deep);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-soft);
+  }
+
+  /* Hero visual */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-card-main {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: var(--shadow-hover);
+    width: 100%;
+    max-width: 380px;
+    position: relative;
+    z-index: 2;
+    border: 1px solid var(--divider);
+  }
+
+  .hero-card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--divider);
+  }
+  .avatar {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--green-light), var(--green-mid));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .avatar-info strong {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+  .avatar-info span {
+    font-size: 0.78rem;
+    color: var(--text-soft);
+  }
+  .status-dot {
+    margin-right: auto;
+    margin-left: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.75rem;
+    color: var(--green-mid);
+    font-weight: 600;
+  }
+  .status-dot::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: var(--green-mid);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  .progress-section { margin-bottom: 20px; }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.82rem;
+    color: var(--text-mid);
+    font-weight: 600;
+  }
+  .progress-bar {
+    height: 8px;
+    background: var(--green-wash);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, var(--green-mid), var(--green-deep));
+    transition: width 1.5s ease;
+  }
+
+  .meal-list { display: flex; flex-direction: column; gap: 10px; }
+  .meal-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--green-wash);
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+  .meal-item .meal-icon { font-size: 18px; }
+  .meal-item .meal-cal {
+    margin-right: auto;
+    margin-left: 0;
+    font-weight: 700;
+    color: var(--green-deep);
+    font-size: 0.78rem;
+  }
+  .meal-item.done { opacity: 0.7; }
+  .meal-item.done .check {
+    color: var(--green-mid);
+    font-size: 14px;
+  }
+
+  .floating-badge {
+    position: absolute;
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--divider);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 3;
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .floating-badge.top-left {
+    top: -20px;
+    left: -30px;
+    animation-delay: 0.5s;
+  }
+  .floating-badge.bottom-right {
+    bottom: -20px;
+    right: -30px;
+    animation-delay: 1.5s;
+  }
+  .badge-icon { font-size: 20px; }
+  .badge-text strong {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+  .badge-text span {
+    font-size: 0.72rem;
+    color: var(--text-soft);
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 90px 5vw; }
+
+  .section-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-weight: 900;
+    color: var(--text-dark);
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+  }
+  .section-title em {
+    font-style: normal;
+    color: var(--green-deep);
+  }
+  .section-sub {
+    font-size: 1rem;
+    color: var(--text-soft);
+    max-width: 520px;
+    line-height: 1.8;
+  }
+  .section-header { margin-bottom: 56px; }
+  .section-header.center {
+    text-align: center;
+  }
+  .section-header.center .section-sub { margin: 0 auto; }
+
+  /* ── WHY US ── */
+  .why-section { background: var(--cream); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .why-points { display: flex; flex-direction: column; gap: 24px; }
+
+  .why-point {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 22px;
+    background: white;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--divider);
+    transition: box-shadow var(--transition), transform var(--transition);
+  }
+  .why-point:hover {
+    box-shadow: var(--shadow-card);
+    transform: translateX(-4px);
+  }
+  .why-icon {
+    width: 46px; height: 46px;
+    flex-shrink: 0;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    background: var(--green-wash);
+  }
+  .why-text strong {
+    display: block;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+  }
+  .why-text p {
+    font-size: 0.88rem;
+    color: var(--text-soft);
+    line-height: 1.7;
+  }
+
+  .why-quote {
+    background: linear-gradient(135deg, var(--green-deep), #1A4731);
+    border-radius: var(--radius-lg);
+    padding: 48px 40px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .why-quote::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 20px;
+    font-size: 200px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.05);
+    line-height: 1;
+    font-family: serif;
+  }
+  .why-quote blockquote {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.8;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+  }
+  .why-quote-footer {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    z-index: 1;
+  }
+  .why-quote-avatar {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+  .why-quote-name strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: white;
+  }
+  .why-quote-name span {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.65);
+  }
+
+  /* ── SERVICES ── */
+  .services-section { background: var(--warm-white); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .service-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 36px 30px;
+    border: 1.5px solid var(--divider);
+    transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 100%; height: 4px;
+    background: linear-gradient(90deg, var(--green-mid), var(--green-deep));
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--transition);
+  }
+  .service-card:hover {
+    border-color: var(--green-light);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-4px);
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-card.featured {
+    background: linear-gradient(160deg, var(--green-deep) 0%, #1A4731 100%);
+    border-color: transparent;
+    color: white;
+  }
+  .service-card.featured::before { display: none; }
+  .featured-badge {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: var(--gold);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: var(--radius-xl);
+    letter-spacing: 0.5px;
+  }
+
+  .service-icon {
+    width: 56px; height: 56px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    background: var(--green-wash);
+    margin-bottom: 22px;
+    transition: transform var(--transition);
+  }
+  .service-card.featured .service-icon {
+    background: rgba(255,255,255,0.12);
+  }
+  .service-card:hover .service-icon { transform: scale(1.08); }
+
+  .service-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+  }
+  .service-card.featured .service-title { color: white; }
+
+  .service-desc {
+    font-size: 0.88rem;
+    color: var(--text-soft);
+    line-height: 1.75;
+    flex: 1;
+    margin-bottom: 24px;
+  }
+  .service-card.featured .service-desc { color: rgba(255,255,255,0.75); }
+
+  .service-features {
+    list-style: none;
+    margin-bottom: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .service-features li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.83rem;
+    color: var(--text-mid);
+    font-weight: 500;
+  }
+  .service-card.featured .service-features li { color: rgba(255,255,255,0.85); }
+  .service-features li::before {
+    content: '✓';
+    color: var(--green-mid);
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .service-card.featured .service-features li::before { color: var(--green-light); }
+
+  .service-price {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+  .price-amount {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--green-deep);
+    line-height: 1;
+  }
+  .service-card.featured .price-amount { color: white; }
+  .price-currency {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-soft);
+  }
+  .service-card.featured .price-currency { color: rgba(255,255,255,0.7); }
+  .price-note {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-soft);
+    margin-top: 4px;
+  }
+  .service-card.featured .price-note { color: rgba(255,255,255,0.55); }
+
+  .service-btn {
+    display: block;
+    text-align: center;
+    padding: 13px;
+    border-radius: var(--radius-xl);
+    font-family: var(--font);
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: var(--transition);
+    border: none;
+  }
+  .service-btn-outline {
+    background: transparent;
+    border: 1.5px solid var(--green-mid);
+    color: var(--green-deep);
+  }
+  .service-btn-outline:hover {
+    background: var(--green-wash);
+  }
+  .service-btn-white {
+    background: white;
+    color: var(--green-deep);
+  }
+  .service-btn-white:hover {
+    background: var(--green-light);
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how-section { background: var(--sky-light); }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    position: relative;
+  }
+  .steps-grid::before {
+    content: '';
+    position: absolute;
+    top: 36px;
+    right: 80px;
+    left: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--green-light), var(--sky), var(--green-light));
+    z-index: 0;
+  }
+
+  .step-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 30px 22px;
+    text-align: center;
+    border: 1px solid var(--divider);
+    transition: box-shadow var(--transition), transform var(--transition);
+    position: relative;
+    z-index: 1;
+  }
+  .step-card:hover {
+    box-shadow: var(--shadow-card);
+    transform: translateY(-4px);
+  }
+  .step-num {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+    color: white;
+    font-size: 1.3rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    box-shadow: 0 4px 16px rgba(45,106,79,0.3);
+  }
+  .step-icon { font-size: 26px; margin-bottom: 12px; }
+  .step-title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+  .step-text {
+    font-size: 0.83rem;
+    color: var(--text-soft);
+    line-height: 1.7;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-section { background: var(--cream); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .testimonial-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 28px 24px;
+    border: 1px solid var(--divider);
+    transition: box-shadow var(--transition);
+  }
+  .testimonial-card:hover { box-shadow: var(--shadow-card); }
+
+  .stars {
+    color: var(--gold);
+    font-size: 14px;
+    margin-bottom: 14px;
+    letter-spacing: 2px;
+  }
+  .testimonial-text {
+    font-size: 0.92rem;
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+  .testimonial-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--divider);
+  }
+  .t-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--green-light), var(--sky));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .t-name strong {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+  .t-name span {
+    font-size: 0.75rem;
+    color: var(--text-soft);
+  }
+
+  /* ── ABOUT ── */
+  .about-section { background: var(--warm-white); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+  .about-card {
+    background: linear-gradient(160deg, var(--green-deep), #1A4731);
+    border-radius: var(--radius-lg);
+    padding: 48px 40px;
+    color: white;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+  }
+  .about-profile-img {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    border: 3px solid rgba(255,255,255,0.2);
+  }
+  .about-name {
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .about-title-text {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 28px;
+  }
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    text-align: center;
+  }
+  .about-stat {
+    background: rgba(255,255,255,0.08);
+    border-radius: var(--radius-md);
+    padding: 16px 10px;
+  }
+  .about-stat strong {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--green-light);
+    margin-bottom: 4px;
+  }
+  .about-stat span {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.65);
+  }
+  .cert-badge {
+    position: absolute;
+    bottom: -16px;
+    left: -20px;
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 14px 18px;
+    box-shadow: var(--shadow-hover);
+    border: 1px solid var(--divider);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .cert-badge .badge-icon { font-size: 22px; }
+  .cert-badge strong {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+  .cert-badge span {
+    font-size: 0.72rem;
+    color: var(--text-soft);
+  }
+
+  .about-content .section-header { margin-bottom: 30px; }
+  .about-text {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    line-height: 1.85;
+    margin-bottom: 18px;
+  }
+  .about-values {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .about-value {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    background: var(--green-wash);
+    border-radius: var(--radius-sm);
+    border-right: 3px solid var(--green-mid);
+  }
+  .value-icon { font-size: 20px; flex-shrink: 0; }
+  .value-text strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 3px;
+  }
+  .value-text p {
+    font-size: 0.82rem;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    background: linear-gradient(135deg, var(--green-deep) 0%, #1A4731 60%, #0F2E1E 100%);
+    padding: 90px 5vw;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(82,183,136,0.1);
+    pointer-events: none;
+  }
+  .cta-section::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(91,155,213,0.08);
+    pointer-events: none;
+  }
+
+  .cta-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--green-light);
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .cta-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 900;
+    color: white;
+    margin-bottom: 16px;
+    line-height: 1.3;
+    position: relative;
+    z-index: 1;
+  }
+  .cta-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 480px;
+    margin: 0 auto 40px;
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+  }
+  .cta-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+  .btn-white {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    color: var(--green-deep);
+    font-family: var(--font);
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 14px 28px;
+    border-radius: var(--radius-xl);
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform var(--transition), box-shadow var(--transition);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+  }
+  .btn-white:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 36px rgba(0,0,0,0.3);
+  }
+  .btn-outline-white {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: white;
+    font-family: var(--font);
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 13px 28px;
+    border-radius: var(--radius-xl);
+    text-decoration: none;
+    border: 1.5px solid rgba(255,255,255,0.35);
+    cursor: pointer;
+    transition: border-color var(--transition), background var(--transition);
+  }
+  .btn-outline-white:hover {
+    border-color: white;
+    background: rgba(255,255,255,0.08);
+  }
+
+  /* ── CONTACT ── */
+  .contact-section { background: var(--cream); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 24px; }
+  .contact-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 20px;
+    background: white;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--divider);
+  }
+  .contact-item-icon {
+    width: 44px; height: 44px;
+    border-radius: var(--radius-sm);
+    background: var(--green-wash);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .contact-item-text strong {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+  .contact-item-text span {
+    font-size: 0.83rem;
+    color: var(--text-soft);
+  }
+  .contact-item-text a {
+    color: var(--green-deep);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .contact-form {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 40px 36px;
+    border: 1px solid var(--divider);
+    box-shadow: var(--shadow-card);
+  }
+  .form-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+  }
+  .form-sub {
+    font-size: 0.85rem;
+    color: var(--text-soft);
+    margin-bottom: 28px;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+  .form-group.full { grid-column: 1 / -1; }
+  label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-mid);
+  }
+  input, select, textarea {
+    font-family: var(--font);
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    background: var(--green-wash);
+    border: 1.5px solid var(--divider);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    transition: border-color var(--transition), box-shadow var(--transition);
+    outline: none;
+    direction: rtl;
+    width: 100%;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--green-mid);
+    box-shadow: 0 0 0 3px rgba(82,183,136,0.12);
+  }
+  textarea { resize: vertical; min-height: 110px; }
+  .form-submit {
+    width: 100%;
+    padding: 14px;
+    background: var(--green-deep);
+    color: white;
+    font-family: var(--font);
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: var(--radius-xl);
+    cursor: pointer;
+    transition: background var(--transition), transform var(--transition);
+    margin-top: 8px;
+  }
+  .form-submit:hover {
+    background: var(--green-mid);
+    transform: translateY(-1px);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text-dark);
+    color: rgba(255,255,255,0.7);
+    padding: 60px 5vw 32px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+  .footer-brand .nav-logo-text { color: white; }
+  .footer-brand .nav-logo-text span { color: rgba(255,255,255,0.5); }
+  .footer-desc {
+    font-size: 0.85rem;
+    line-height: 1.8;
+    margin-top: 14px;
+    max-width: 300px;
+  }
+  .footer-col-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 16px;
+  }
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .footer-links a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color var(--transition);
+  }
+  .footer-links a:hover { color: var(--green-light); }
+  .footer-bottom {
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+  }
+  .footer-bottom a {
+    color: var(--green-light);
+    text-decoration: none;
+  }
+
+  /* ── WHATSAPP FLOAT ── */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 28px;
+    left: 28px;
+    width: 58px; height: 58px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    font-size: 26px;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    z-index: 200;
+    transition: transform var(--transition), box-shadow var(--transition);
+    animation: float 3s ease-in-out infinite;
+  }
+  .whatsapp-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 32px rgba(37,211,102,0.5);
+  }
+
+  /* ── SUCCESS MESSAGE ── */
+  .success-msg {
+    display: none;
+    background: var(--green-wash);
+    border: 1px solid var(--green-light);
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    color: var(--green-deep);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-align: center;
+    margin-top: 12px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    .steps-grid::before { display: none; }
+    .testimonials-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 5vw; }
+    .nav-links { display: none; }
+    .mobile-menu-btn { display: flex; }
+
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 90px 5vw 60px;
+    }
+    .hero-visual { display: none; }
+    .hero-stats { gap: 20px; }
+
+    .why-grid { grid-template-columns: 1fr; }
+    .why-quote { order: -1; }
+
+    .services-grid { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: 1fr 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+
+    .about-grid { grid-template-columns: 1fr; }
+    .cert-badge { display: none; }
+
+    .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+
+    .cta-actions { flex-direction: column; align-items: center; }
+  }
+
+  @media (max-width: 480px) {
+    .steps-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 1.9rem; }
+    .hero-stats { flex-direction: column; gap: 16px; }
+    section { padding: 60px 5vw; }
+    .contact-form { padding: 28px 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">🌿</div>
+    <div class="nav-logo-text">
+      توازن
+      <span>للتغذية العلاجية</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#services">الخدمات</a></li>
+    <li><a href="#how">كيف نعمل</a></li>
+    <li><a href="#about">من نحن</a></li>
+    <li><a href="#contact">تواصل معنا</a></li>
+    <li><a href="https://wa.me/218000000000" class="nav-cta">📲 احجز جلستك</a></li>
+  </ul>
+
+  <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="dot"></div>
+      تغذية علاجية متخصصة — مصراتة، ليبيا
+    </div>
+
+    <h1>
+      صحتك ليست<br/>
+      <em>نظاماً مؤقتاً</em><br/>
+      هي أسلوب حياة
+    </h1>
+
+    <p class="hero-sub">
+      برامج تغذية مخصصة بالكامل لك، مبنية على أسس علمية حديثة،
+      تناسب يومك وطبقك وظروفك — مع متابعة يومية حتى تصل لهدفك.
+    </p>
+
+    <div class="hero-actions">
+      <a href="https://wa.me/218000000000" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        ابدأ رحلتك الآن
+      </a>
+      <a href="#services" class="btn-ghost">
+        تعرّف على خدماتنا ↓
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-value">+200</div>
+        <div class="stat-label">عميل استفاد</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">98%</div>
+        <div class="stat-label">نسبة الرضا</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">24/7</div>
+        <div class="stat-label">دعم متواصل</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="floating-badge top-left">
+      <div class="badge-icon">🎯</div>
+      <div class="badge-text">
+        <strong>هدف اليوم</strong>
+        <span>1,800 سعرة حرارية</span>
+      </div>
+    </div>
+
+    <div class="hero-card-main">
+      <div class="hero-card-header">
+        <div class="avatar">👩‍⚕️</div>
+        <div class="avatar-info">
+          <strong>د. أخصائية التغذية</strong>
+          <span>متابعتك اليومية</span>
+        </div>
+        <div class="status-dot">متصلة الآن</div>
+      </div>
+
+      <div class="progress-section">
+        <div class="progress-label">
+          <span>تقدّمك هذا الأسبوع</span>
+          <span style="color:var(--green-deep);font-weight:700">74%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width:74%"></div>
+        </div>
+      </div>
+
+      <div class="meal-list">
+        <div class="meal-item done">
+          <span class="meal-icon">☀️</span>
+          <span>الإفطار</span>
+          <span class="check">✓</span>
+          <span class="meal-cal">420 ك.ح</span>
+        </div>
+        <div class="meal-item done">
+          <span class="meal-icon">🌤️</span>
+          <span>وجبة منتصف النهار</span>
+          <span class="check">✓</span>
+          <span class="meal-cal">580 ك.ح</span>
+        </div>
+        <div class="meal-item">
+          <span class="meal-icon">🌙</span>
+          <span>العشاء</span>
+          <span class="meal-cal">~500 ك.ح</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="floating-badge bottom-right">
+      <div class="badge-icon">📉</div>
+      <div class="badge-text">
+        <strong>-3.2 كيلو</strong>
+        <span>هذا الشهر</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="why">
+  <div class="section-header">
+    <div class="section-label">لماذا توازن؟</div>
+    <h2 class="section-title">نختار طريقاً <em>مختلفاً</em></h2>
+    <p class="section-sub">في عالم مليء بالحميات الجاهزة، نصمّم لك نظاماً يندمج مع حياتك — لا العكس.</p>
+  </div>
+
+  <div class="why-grid">
+    <div class="why-points">
+      <div class="why-point">
+        <div class="why-icon">🔬</div>
+        <div class="why-text">
+          <strong>علمي 100٪</strong>
+          <p>كل خطة مبنية على أسس التغذية الحديثة وتصنيفات الأطعمة العالمية، لا على تجارب عشوائية.</p>
+        </div>
+      </div>
+      <div class="why-point">
+        <div class="why-icon">🎯</div>
+        <div class="why-text">
+          <strong>مخصص لك أنت</strong>
+          <p>لا وجود لنظام "كوبي-بيست" — كل عميل ملف مستقل بخطة فريدة تناسب وضعه الصحي وأسلوب حياته.</p>
+        </div>
+      </div>
+      <div class="why-point">
+        <div class="why-icon">📲</div>
+        <div class="why-text">
+          <strong>معك كل يوم</strong>
+          <p>متابعة يومية عبر واتساب لمراجعة وجباتك والإجابة على استفساراتك — لأن الدعم المستمر يصنع الفرق.</p>
+        </div>
+      </div>
+      <div class="why-point">
+        <div class="why-icon">🌿</div>
+        <div class="why-text">
+          <strong>توازن حقيقي</strong>
+          <p>نؤمن بالأطعمة الكاملة وغير المصنّعة كأساس، مع مرونة تسمح باستدامة النظام على المدى البعيد.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-quote">
+      <blockquote>
+        "الحمية ليست عقوبة، بل هي وصفة لحياة أفضل. أؤمن بأن كل شخص يستحق خطة غذائية تجعله يشعر بالحيوية — دون حرمان ودون تعقيد."
+      </blockquote>
+      <div class="why-quote-footer">
+        <div class="why-quote-avatar">👩‍⚕️</div>
+        <div class="why-quote-name">
+          <strong>أخصائية التغذية</strong>
+          <span>توازن للتغذية العلاجية</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="section-header center">
+    <div class="section-label">خدماتنا وأسعارنا</div>
+    <h2 class="section-title">ابدأ من حيث <em>تناسبك</em></h2>
+    <p class="section-sub">ثلاث خيارات مصممة لمراحل مختلفة — كل خطوة تبني على ما قبلها.</p>
+  </div>
+
+  <div class="services-grid">
+    <!-- Card 1 -->
+    <div class="service-card">
+      <div class="service-icon">🩺</div>
+      <div class="service-title">جلسة التقييم والاستشارة</div>
+      <p class="service-desc">نقطة البداية الصحيحة. نستمع إليك، نفهم وضعك الصحي، ونرسم معك الخطوة الأولى الواضحة.</p>
+      <ul class="service-features">
+        <li>تقييم شامل للحالة الصحية</li>
+        <li>تحليل عادات الأكل الحالية</li>
+        <li>تحديد الهدف والخطة المناسبة</li>
+        <li>مدة الجلسة: 45-60 دقيقة</li>
+      </ul>
+      <div class="service-price">
+        <span class="price-amount">30</span>
+        <span class="price-currency">دينار ليبي</span>
+      </div>
+      <a href="https://wa.me/218000000000" class="service-btn service-btn-outline">احجز جلسة استشارة</a>
+    </div>
+
+    <!-- Card 2 - Featured -->
+    <div class="service-card featured">
+      <div class="featured-badge">الأكثر طلباً ⭐</div>
+      <div class="service-icon">📋</div>
+      <div class="service-title">باقة المتابعة الشهرية</div>
+      <p class="service-desc">نظام غذائي متكامل مصمم خصيصاً لك، سواء كنت تسعى لإنقاص الوزن أو بناء العضلات أو المحافظة على صحتك.</p>
+      <ul class="service-features">
+        <li>نظام غذائي مخصص بالكامل</li>
+        <li>متابعة يومية عبر واتساب</li>
+        <li>مراجعة أسبوعية للخطة</li>
+        <li>قوائم وجبات مرنة ومتنوعة</li>
+        <li>دعم وتحفيز متواصل</li>
+      </ul>
+      <div class="service-price">
+        <span class="price-amount">200</span>
+        <span class="price-currency">دينار / شهر</span>
+      </div>
+      <a href="https://wa.me/218000000000" class="service-btn service-btn-white">اشترك الآن</a>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="service-card">
+      <div class="service-icon">🏥</div>
+      <div class="service-title">باقة الحالات الخاصة</div>
+      <p class="service-desc">لكل حالة خطتها الدقيقة. نتعامل مع الحالات التي تحتاج رعاية غذائية متخصصة بعناية مضاعفة.</p>
+      <ul class="service-features">
+        <li>مرضى السكري وضغط الدم</li>
+        <li>الحوامل والمرضعات</li>
+        <li>حالات اضطرابات الغدة الدرقية</li>
+        <li>متابعة طبية متخصصة</li>
+      </ul>
+      <div class="service-price">
+        <div>
+          <span class="price-amount" style="font-size:1.4rem">يُحدد</span>
+          <span class="price-currency">بعد التقييم</span>
+          <span class="price-note">حسب الحالة ودرجة التعقيد</span>
+        </div>
+      </div>
+      <a href="https://wa.me/218000000000" class="service-btn service-btn-outline">تواصل للاستفسار</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="section-header center">
+    <div class="section-label">كيف نعمل</div>
+    <h2 class="section-title">أربع خطوات <em>بسيطة</em></h2>
+    <p class="section-sub">من أول رسالة واتساب حتى تحقيق هدفك — رحلة واضحة ومدعومة في كل مرحلة.</p>
+  </div>
+
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">١</div>
+      <div class="step-icon">📱</div>
+      <div class="step-title">تواصل معنا</div>
+      <p class="step-text">أرسل لنا عبر واتساب. النظام يردّ فوراً ويجمع بياناتك الأساسية بشكل تدريجي ومريح.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">٢</div>
+      <div class="step-icon">📝</div>
+      <div class="step-title">جلسة التقييم</div>
+      <p class="step-text">تتواصل معك الأخصائية لإكمال التقييم وفهم أهدافك وتفاصيل أسلوب حياتك بشكل معمّق.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">٣</div>
+      <div class="step-icon">🍽️</div>
+      <div class="step-title">تصميم خطتك</div>
+      <p class="step-text">تُصمَّم لك خطة غذائية مخصصة خلال يوم أو يومين — مرنة وعملية وتناسب يومك الفعلي.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">٤</div>
+      <div class="step-icon">📊</div>
+      <div class="step-title">المتابعة اليومية</div>
+      <p class="step-text">متابعة يومية عبر واتساب، مراجعة أسبوعية، وتعديل الخطة كلما احتجت — أنت لست وحدك.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="testimonials">
+  <div class="section-header center">
+    <div class="section-label">قالوا عنّا</div>
+    <h2 class="section-title">تجارب <em>حقيقية</em></h2>
+    <p class="section-sub">كل قصة نجاح هي شراكة — بين الأخصائية والعميل والإرادة.</p>
+  </div>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"ما توقعت إن الأكل الصحي يكون بهذا الطعم. الخطة كانت عملية جداً وناسبت يومي — خسّيت 8 كيلو في شهرين بدون ما أحس بحرمان."</p>
+      <div class="testimonial-footer">
+        <div class="t-avatar">👩</div>
+        <div class="t-name">
+          <strong>أم محمد</strong>
+          <span>مصراتة — باقة متابعة شهرية</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"مريض سكري من سنوات. بعد ثلاثة أشهر متابعة، تحسّنت قراءات السكر بشكل واضح، والدكتور انبهر بالنتيجة. أنصح الجميع."</p>
+      <div class="testimonial-footer">
+        <div class="t-avatar">👨</div>
+        <div class="t-name">
+          <strong>أبو علي</strong>
+          <span>مصراتة — باقة حالات خاصة</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"الميزة الكبيرة هي المتابعة اليومية. كلما ضعفت عزيمتي أجد الأخصائية تشجعني. ربحت صحتي وكسبت أسلوب حياة جديد."</p>
+      <div class="testimonial-footer">
+        <div class="t-avatar">👩</div>
+        <div class="t-name">
+          <strong>سارة</strong>
+          <span>مصراتة — باقة متابعة شهرية</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-card">
+        <div class="about-profile-img">👩‍⚕️</div>
+        <div class="about-name">أخصائية التغذية العلاجية</div>
+        <div class="about-title-text">بكالوريوس تغذية وعلوم الأغذية — متخصصة في التغذية العلاجية</div>
+        <div class="about-stats">
+          <div class="about-stat">
+            <strong>+200</strong>
+            <span>عميل تمت متابعتهم</span>
+          </div>
+          <div class="about-stat">
+            <strong>3+</strong>
+            <span>سنوات خبرة</span>
+          </div>
+          <div class="about-stat">
+            <strong>98%</strong>
+            <span>رضا العملاء</span>
+          </div>
+          <div class="about-stat">
+            <strong>24/7</strong>
+            <span>دعم متواصل</span>
+          </div>
+        </div>
+      </div>
+      <div class="cert-badge">
+        <div class="badge-icon">🏅</div>
+        <div>
+          <strong>تغذية علاجية معتمدة</strong>
+          <span>متخصصة في الحالات المزمنة</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-content">
+      <div class="section-header">
+        <div class="section-label">من نحن</div>
+        <h2 class="section-title">علم وشغف في <em>خدمة صحتك</em></h2>
+      </div>
+
+      <p class="about-text">
+        نؤمن بأن التغذية العلاجية ليست قائمة ممنوعات — بل هي علم وفن في آنٍ واحد. هدفنا بناء خطط غذائية تعتمد على الأطعمة الكاملة وغير المصنّعة أو المعالجة بشكل طفيف، لأن الجسم يستجيب بشكل أفضل لما يعرفه من الطبيعة.
+      </p>
+      <p class="about-text">
+        في الوقت ذاته، لا نؤمن بالحرمان — نؤمن بالتوازن الحقيقي الذي يصمد طويلاً. كل عميل عندنا ملف مستقل له تاريخه الصحي وأسلوب حياته وبيئته الغذائية الخاصة.
+      </p>
+
+      <div class="about-values">
+        <div class="about-value">
+          <div class="value-icon">🔬</div>
+          <div class="value-text">
+            <strong>أسس علمية حديثة</strong>
+            <p>نتابع أحدث الأبحاث في علم التغذية ونطبّقها عملياً في كل خطة.</p>
+          </div>
+        </div>
+        <div class="about-value">
+          <div class="value-icon">💚</div>
+          <div class="value-text">
+            <strong>رعاية إنسانية حقيقية</strong>
+            <p>نتعامل مع كل عميل كإنسان كامل — نفهم ظروفه ونصمم معه لا له.</p>
+          </div>
+        </div>
+        <div class="about-value">
+          <div class="value-icon">📈</div>
+          <div class="value-text">
+            <strong>نتائج قابلة للقياس</strong>
+            <p>نتابع التقدم أسبوعياً ونعدّل الخطة عند الحاجة — لأن الجسم يتغير والخطة تتغير معه.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-label">ابدأ اليوم</div>
+  <h2 class="cta-title">رحلة الألف ميل<br/>تبدأ بخطوة واحدة</h2>
+  <p class="cta-sub">
+    استشارتك الأولى بـ 30 دينار فقط — وبعدها ستعرف بالضبط ماذا تحتاج وكيف تصل لهدفك.
+  </p>
+  <div class="cta-actions">
+    <a href="https://wa.me/218000000000" class="btn-white">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#2D6A4F"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      احجز استشارتك عبر واتساب
+    </a>
+    <a href="#contact" class="btn-outline-white">أو راسلنا مباشرة</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-header">
+    <div class="section-label">تواصل معنا</div>
+    <h2 class="section-title">نحن هنا <em>للإجابة</em></h2>
+    <p class="section-sub">لديك سؤال؟ أو تريد معرفة الباقة المناسبة لك؟ تواصل معنا ونردّ عليك في أقرب وقت.</p>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-item-icon">📱</div>
+        <div class="contact-item-text">
+          <strong>واتساب</strong>
+          <a href="https://wa.me/218000000000">+218 00-000-0000</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div class="contact-item-text">
+          <strong>الموقع</strong>
+          <span>مصراتة، ليبيا — مع إمكانية المتابعة عن بُعد</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">⏰</div>
+        <div class="contact-item-text">
+          <strong>أوقات الرد</strong>
+          <span>السبت – الخميس: 9 صباحاً – 9 مساءً</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📧</div>
+        <div class="contact-item-text">
+          <strong>البريد الإلكتروني</strong>
+          <a href="mailto:info@tawazun.ly">info@tawazun.ly</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-title">أرسل لنا رسالة</div>
+      <p class="form-sub">سنردّ عليك خلال ساعات قليلة.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">الاسم الكريم</label>
+          <input type="text" id="fname" placeholder="اكتب اسمك..." />
+        </div>
+        <div class="form-group">
+          <label for="fphone">رقم الهاتف</label>
+          <input type="tel" id="fphone" placeholder="09X-XXX-XXXX" dir="ltr" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="fgoal">الهدف من التواصل</label>
+        <select id="fgoal">
+          <option value="">اختر...</option>
+          <option>إنقاص الوزن</option>
+          <option>زيادة الوزن</option>
+          <option>بناء العضلات</option>
+          <option>حالة صحية خاصة (سكري، ضغط، إلخ)</option>
+          <option>استفسار عام</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="fmsg">رسالتك</label>
+        <textarea id="fmsg" placeholder="أخبرنا أكثر عن وضعك وهدفك..."></textarea>
+      </div>
+
+      <button class="form-submit" onclick="handleSubmit()">إرسال الرسالة ←</button>
+      <div class="success-msg" id="successMsg">✅ تم إرسال رسالتك بنجاح! سنتواصل معك قريباً عبر واتساب.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">
+        <div class="nav-logo-mark">🌿</div>
+        <div class="nav-logo-text">
+          توازن
+          <span>للتغذية العلاجية</span>
+        </div>
+      </div>
+      <p class="footer-desc">
+        منصة تغذية علاجية متخصصة في مصراتة، ليبيا — نقدم برامج مخصصة مبنية على أسس علمية مع متابعة يومية لضمان وصولك لهدفك.
+      </p>
+    </div>
+
+    <div>
+      <div class="footer-col-title">روابط سريعة</div>
+      <ul class="footer-links">
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#services">الخدمات والأسعار</a></li>
+        <li><a href="#how">كيف نعمل</a></li>
+        <li><a href="#about">من نحن</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">الخدمات</div>
+      <ul class="footer-links">
+        <li><a href="#">جلسة الاستشارة الأولى</a></li>
+        <li><a href="#">باقة المتابعة الشهرية</a></li>
+        <li><a href="#">حالات السكري والضغط</a></li>
+        <li><a href="#">تغذية الحمل والرضاعة</a></li>
+        <li><a href="#">برامج الرياضيين</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 توازن للتغذية العلاجية — مصراتة، ليبيا</span>
+    <span>صُمّم بـ 💚 لصحتك</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/218000000000" class="whatsapp-float" title="تواصل عبر واتساب">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Animate progress bar on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.width = entry.target.dataset.width || entry.target.style.width;
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.progress-fill').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Form submit handler
+  function handleSubmit() {
+    const name = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('fphone').value.trim();
+    if (!name || !phone) {
+      alert('يرجى تعبئة الاسم ورقم الهاتف على الأقل.');
+      return;
+    }
+    document.getElementById('successMsg').style.display = 'block';
+    document.getElementById('fname').value = '';
+    document.getElementById('fphone').value = '';
+    document.getElementById('fgoal').selectedIndex = 0;
+    document.getElementById('fmsg').value = '';
+  }
+
+  // Scroll reveal animation
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  const revealElements = document.querySelectorAll(
+    '.service-card, .step-card, .testimonial-card, .why-point, .about-value'
+  );
+  revealElements.forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    revealObserver.observe(el);
+  });
+</script>
+</body>
+</html>
